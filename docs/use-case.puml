@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+actor "Менеджер" as M
+actor "Інспектор" as I
+actor "Майстер" as W
+rectangle "Система обліку обладнання" {
+  usecase "Керувати майданчиками" as U1
+  usecase "Керувати обладнанням (CRUD)" as U2
+  usecase "Провести огляд" as U3
+  usecase "Зареєструвати несправність" as U4
+  usecase "Розпочати ремонт" as U5
+  usecase "Завершити / скасувати ремонт" as U6
+  usecase "Списати обладнання" as U7
+  usecase "Пошук і фільтрація" as U8
+  usecase "Звіт про витрати" as U9
+}
+M --> U1
+M --> U2
+M --> U7
+M --> U8
+M --> U9
+I --> U3
+I --> U4
+I --> U8
+W --> U5
+W --> U6
+W --> U8
+@enduml

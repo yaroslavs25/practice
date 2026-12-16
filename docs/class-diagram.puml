@@ -1,0 +1,50 @@
+@startuml
+enum EquipmentStatus { ACTIVE\nFAULTY\nUNDER_REPAIR\nDECOMMISSIONED }
+enum Severity { LOW\nMEDIUM\nHIGH }
+enum FaultStatus { OPEN\nIN_REPAIR\nRESOLVED }
+enum RepairStatus { IN_PROGRESS\nCOMPLETED\nCANCELLED }
+class Playground { id: int\nname: str\naddress: str\nkind: str }
+class Equipment {
+  id: int
+  playground_id: int
+  name: str
+  category: str
+  install_year: int
+  condition: int
+  status: EquipmentStatus
+  last_inspection: date
+  change_status(new_status)
+}
+class Fault { id\nequipment_id\ndescription\nseverity\nreported_on\nstatus }
+class Repair { id\nfault_id\nequipment_id\nperformer\nstarted_on\nfinished_on\ncost\nstatus }
+class EquipmentService {
+  add_playground() / delete_playground()
+  add_equipment() / update_equipment() / delete_equipment()
+  inspect_equipment() / decommission()
+  register_fault() / start_repair()
+  complete_repair() / cancel_repair()
+  search() / filter_equipment(strategy)
+  repair_cost_report()
+}
+interface FilterStrategy { matches(item): bool }
+class ByStatus
+class ByCategory
+class ByPlayground
+class ByMaxCondition
+Playground "1" o-- "0..*" Equipment
+Equipment "1" *-- "0..*" Fault
+Fault "1" -- "0..*" Repair
+Equipment --> EquipmentStatus
+Fault --> Severity
+Fault --> FaultStatus
+Repair --> RepairStatus
+EquipmentService o-- Playground
+EquipmentService o-- Equipment
+EquipmentService o-- Fault
+EquipmentService o-- Repair
+EquipmentService ..> FilterStrategy
+FilterStrategy <|.. ByStatus
+FilterStrategy <|.. ByCategory
+FilterStrategy <|.. ByPlayground
+FilterStrategy <|.. ByMaxCondition
+@enduml
